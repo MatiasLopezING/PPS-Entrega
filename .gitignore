@@ -1,0 +1,11 @@
+# Este repositorio contiene únicamente los archivos de la entrega final.
+# A diferencia del repositorio de trabajo, aquí los PDF SÍ se versionan.
+
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
