@@ -1,15 +1,57 @@
-# Práctica Profesional Supervisada
+<div align="center">
 
-**Predicción de irradiancia global horizontal (GHI) a corto plazo mediante Gradient Boosting (XGBoost) sobre datos NSRDB**
+<h1>Pronóstico de irradiancia solar a corto plazo ☀️📈</h1>
 
-López, Matías — Legajo 02670/0
-Facultad de Informática · Facultad de Ingeniería · LEICI — Universidad Nacional de La Plata
+<p><b>Predicción de irradiancia global horizontal (GHI) a 10–60 minutos mediante Gradient Boosting multi-salida sobre siete años de datos NSRDB de La Plata.</b></p>
 
-`Python` · `XGBoost` · `scikit-learn` · `scikit-optimize` · `SHAP` · `pandas` · `NumPy` · `Matplotlib`
+<p><i>Práctica Profesional Supervisada — LEICI (UNLP-CONICET)<br/>Ingeniería en Computación · Facultad de Ingeniería y Facultad de Informática, UNLP</i></p>
+
+<p>
+<a href="https://www.python.org/"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white"></a>
+<a href="https://xgboost.readthedocs.io/"><img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-multi--salida-137CBD"></a>
+<a href="https://scikit-learn.org/"><img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-%E2%89%A51.0-F7931E?logo=scikitlearn&logoColor=white"></a>
+<a href="https://scikit-optimize.github.io/"><img alt="scikit-optimize" src="https://img.shields.io/badge/scikit--optimize-optimizaci%C3%B3n%20bayesiana-6A2CDB"></a>
+<a href="https://shap.readthedocs.io/"><img alt="SHAP" src="https://img.shields.io/badge/SHAP-interpretabilidad-FF4B4B"></a>
+<a href="https://nsrdb.nrel.gov/"><img alt="Datos NSRDB" src="https://img.shields.io/badge/datos-NSRDB%20(NREL)-2E7D32"></a>
+<a href="https://colab.research.google.com/"><img alt="Google Colab" src="https://img.shields.io/badge/Google%20Colab-ejecutado-F9AB00?logo=googlecolab&logoColor=white"></a>
+<a href="1 - Informe PPS - Lopez Matias.pdf"><img alt="Informe 22 páginas" src="https://img.shields.io/badge/informe-22%20p%C3%A1ginas-111111"></a>
+<a href="2 - Documento de continuidad - Lopez Matias.pdf"><img alt="Traspaso 31 páginas" src="https://img.shields.io/badge/traspaso-31%20p%C3%A1ginas-111111"></a>
+</p>
+
+<p><b>R² = 0,8845</b> · <b>MAE = 62,75 W/m²</b> · <b>RMSE = 102,28 W/m²</b><br/>
+Supera al baseline de persistencia en los seis horizontes: de <b>9,1 %</b> a 10 minutos a <b>33,3 %</b> a 60.</p>
+
+</div>
 
 ---
 
-## El problema
+## 📋 Tabla de contenidos
+
+- [Por dónde empezar](#-por-dónde-empezar)
+- [El problema](#-el-problema)
+- [El pipeline](#-el-pipeline)
+- [Resultados](#-resultados)
+- [Interpretabilidad](#-interpretabilidad)
+- [Decisiones metodológicas](#-decisiones-metodológicas)
+- [Contenido del repositorio](#-contenido-del-repositorio)
+- [Reproducción](#-reproducción)
+
+---
+
+## 🧭 Por dónde empezar
+
+| Si te interesa... | Abrí esto | Tiempo |
+|---|---|---|
+| **Los resultados, nada más** | La sección [Resultados](#-resultados), acá abajo | 2 minutos |
+| **Cómo se construyó** | `1 - Informe PPS` (22 págs.) | 20 minutos |
+| **La matemática de XGBoost** | `Anexo A` — derivación completa: pérdida, Taylor de segundo orden, Similarity Score, ganancia y poda | 30 minutos |
+| **Ver el algoritmo a mano** | `Anexo A2` — un ejemplo numérico resuelto paso a paso | 15 minutos |
+| **Correr el pipeline** | `Anexo B` — notebook con todas las salidas guardadas | — |
+| **Retomar el trabajo** | `2 - Documento de continuidad` (31 págs.): guía de reproducción, mapa del código, limitaciones y cabos sueltos | 40 minutos |
+
+---
+
+## 🌥️ El problema
 
 La generación fotovoltaica depende directamente de la irradiancia solar, y anticipar sus
 fluctuaciones es necesario para gestionar la estabilidad de la red. El pronóstico enfrenta
@@ -22,7 +64,25 @@ minutos.
 
 ---
 
-## Resultados
+## 🏗️ El pipeline
+
+```mermaid
+flowchart LR
+    A["**NSRDB**<br/>7 años · 10 min<br/>La Plata"] --> B["**Auditoría y preprocesamiento**<br/>atípicos según Fox (1972)"]
+    B --> C["**Ingeniería de atributos**<br/>sin fuga temporal<br/>414 → 78 variables"]
+    C --> D["**Optimización bayesiana**<br/>540 entrenamientos"]
+    D --> E["**6 regresores XGBoost**<br/>t+1 … t+6<br/>estrategia directa"]
+    E --> F["**Evaluación**<br/>2023-2024 retenido<br/>vs persistencia"]
+    E --> G["**SHAP**<br/>contraste con la física"]
+```
+
+Las dos etapas costosas son la selección de ventana (120 entrenamientos) y la optimización
+bayesiana (540). El modelo final queda con hiperparámetros congelados, así que se reentrena
+sin repetir la búsqueda.
+
+---
+
+## 📊 Resultados
 
 El modelo se evaluó sobre el período 2023-2024, no utilizado en ninguna etapa de ajuste, y
 se contrastó contra un **baseline de persistencia**, la referencia estándar en pronóstico
@@ -53,7 +113,7 @@ subestima de manera sistemática.
 
 ---
 
-## Interpretabilidad
+## 🔍 Interpretabilidad
 
 ![Contribución de las variables según SHAP](img/shap-importancia-variables.png)
 
@@ -64,7 +124,7 @@ combinar la geometría solar determinista con el estado atmosférico reciente.
 
 ---
 
-## Decisiones metodológicas
+## 🧪 Decisiones metodológicas
 
 **Prevención de fuga temporal.** Sólo se admiten como información futura las magnitudes
 **astronómicas y de calendario**, computables con anticipación arbitraria a partir de
@@ -92,7 +152,7 @@ nubosidad— se conservan, porque son la señal física que el modelo debe apren
 
 ---
 
-## Contenido del repositorio
+## 📁 Contenido del repositorio
 
 | Archivo | Descripción |
 |---|---|
@@ -105,7 +165,7 @@ nubosidad— se conservan, porque son la señal física que el modelo debe apren
 
 ---
 
-## Reproducción
+## ▶️ Reproducción
 
 El pipeline (`Anexo B`) se desarrolló sobre Google Colab. Requiere:
 
@@ -113,8 +173,8 @@ El pipeline (`Anexo B`) se desarrolló sobre Google Colab. Requiere:
 2. Cargar los archivos CSV anuales del NSRDB en el directorio de trabajo.
 3. Ejecutar las celdas en orden.
 
-Las dos etapas costosas son la selección de ventana (120 entrenamientos) y la optimización
-bayesiana (540). El modelo final se instancia con hiperparámetros congelados, de modo que
-puede reentrenarse sin repetir la búsqueda.
+Los datos son públicos y se descargan desde el [visor del NSRDB](https://nsrdb.nrel.gov/)
+seleccionando el punto de grilla correspondiente a La Plata y la resolución de diez
+minutos.
 
 La Sección 11 del documento de continuidad detalla el procedimiento completo.
