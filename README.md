@@ -14,8 +14,8 @@
 <a href="https://shap.readthedocs.io/"><img alt="SHAP" src="https://img.shields.io/badge/SHAP-interpretabilidad-FF4B4B"></a>
 <a href="https://nsrdb.nrel.gov/"><img alt="Datos NSRDB" src="https://img.shields.io/badge/datos-NSRDB%20(NREL)-2E7D32"></a>
 <a href="https://colab.research.google.com/"><img alt="Google Colab" src="https://img.shields.io/badge/Google%20Colab-ejecutado-F9AB00?logo=googlecolab&logoColor=white"></a>
-<a href="1 - Informe PPS - Lopez Matias.pdf"><img alt="Informe 22 páginas" src="https://img.shields.io/badge/informe-22%20p%C3%A1ginas-111111"></a>
-<a href="2 - Documento de continuidad - Lopez Matias.pdf"><img alt="Traspaso 31 páginas" src="https://img.shields.io/badge/traspaso-31%20p%C3%A1ginas-111111"></a>
+<a href="1 - Informe PPS - Lopez Matias.pdf"><img alt="Informe 24 páginas" src="https://img.shields.io/badge/informe-24%20p%C3%A1ginas-111111"></a>
+<a href="2 - Documento de continuidad - Lopez Matias.pdf"><img alt="Traspaso 32 páginas" src="https://img.shields.io/badge/traspaso-32%20p%C3%A1ginas-111111"></a>
 </p>
 
 <p><b>R² = 0,8845</b> · <b>MAE = 62,75 W/m²</b> · <b>RMSE = 102,28 W/m²</b><br/>
@@ -43,11 +43,11 @@ Supera al baseline de persistencia en los seis horizontes: de <b>9,1 %</b> a 10 
 | Si te interesa... | Abrí esto | Tiempo |
 |---|---|---|
 | **Los resultados, nada más** | La sección [Resultados](#-resultados), acá abajo | 2 minutos |
-| **Cómo se construyó** | `1 - Informe PPS` (22 págs.) | 20 minutos |
+| **Cómo se construyó** | `1 - Informe PPS` (24 págs.) | 20 minutos |
 | **La matemática de XGBoost** | `Anexo A` — derivación completa: pérdida, Taylor de segundo orden, Similarity Score, ganancia y poda | 30 minutos |
 | **Ver el algoritmo a mano** | `Anexo A2` — un ejemplo numérico resuelto paso a paso | 15 minutos |
 | **Correr el pipeline** | `Anexo B` — notebook con todas las salidas guardadas | — |
-| **Retomar el trabajo** | `2 - Documento de continuidad` (31 págs.): guía de reproducción, mapa del código, limitaciones y cabos sueltos | 40 minutos |
+| **Retomar el trabajo** | `2 - Documento de continuidad` (32 págs.): guía de reproducción, mapa del código, limitaciones y cabos sueltos | 40 minutos |
 
 ---
 
@@ -99,7 +99,7 @@ solar.
 | t+5 (50 min) | 113,23 | 159,04 | 28,8 % |
 | t+6 (60 min) | 117,54 | 176,27 | 33,3 % |
 
-**Promedio de los seis horizontes:** R² = 0,8845 · MAE = 62,75 W/m² · RMSE = 102,28 W/m²
+**Sobre el conjunto de prueba:** R² promedio = 0,8845 · MAE promedio = 62,75 W/m² · RMSE agregado = 102,28 W/m² (raíz de la media de los errores cuadráticos de los seis horizontes; el promedio de los seis RMSE individuales es 101,36)
 
 El modelo supera al baseline en todos los horizontes y la ventaja crece con la distancia
 temporal. Entre t+1 y t+6 su error aumenta un 51,8 %, mientras que el de la persistencia
@@ -146,9 +146,20 @@ Las diferencias resultaron inferiores al 1 % y la curva no es monótona, de modo
 configuraciones son estadísticamente equivalentes. Se adoptó la de seis rezagos: **78
 variables de entrada frente a 414**, con el mismo error.
 
-**Tratamiento de atípicos según su naturaleza.** Siguiendo la clasificación de Fox (1972),
-los picos aislados se interpolan y los eventos sostenidos —el paso de un frente de
-nubosidad— se conservan, porque son la señal física que el modelo debe aprender.
+Ese subconjunto común, sin embargo, es el que sobrevive a la ventana de 48 rezagos: 24.602
+filas, el 15,7 % del conjunto diurno, con 768 jornadas invernales eliminadas por completo.
+Repetida la comparación con ancla en 12 rezagos —113.494 filas, los doce meses
+representados— las tres configuraciones siguen separadas por menos del 1 %, de modo que la
+elección se sostiene.
+
+**Dimensionalidad.** Una ablación guiada por SHAP muestra que diez de las 78 variables
+igualan el desempeño del modelo completo dentro de un 0,1 %.
+
+**Tratamiento de atípicos según su naturaleza.** Las variables radiométricas se conservan
+íntegras: el NSRDB no mide en tierra, de modo que no hay fallos de sensor que filtrar, y sus
+transitorios de alta frecuencia son nubosidad, es decir, la señal que el modelo debe
+aprender. Sobre las meteorológicas y las de cielo despejado se aplica la clasificación de
+Fox (1972): los picos aislados se interpolan y los eventos sostenidos se conservan.
 
 ---
 
@@ -156,8 +167,8 @@ nubosidad— se conservan, porque son la señal física que el modelo debe apren
 
 | Archivo | Descripción |
 |---|---|
-| `1 - Informe PPS - Lopez Matias.pdf` | Documento principal (22 págs). Problema, dataset y auditoría, preprocesamiento, marco teórico de XGBoost, implementación y resultados. |
-| `2 - Documento de continuidad - Lopez Matias.pdf` | Documento de traspaso (31 págs). Incluye lo anterior más el alcance del trabajo, la guía de reproducción, el mapa del código, las decisiones de diseño, las limitaciones y los cabos sueltos. |
+| `1 - Informe PPS - Lopez Matias.pdf` | Documento principal (24 págs). Problema, dataset y auditoría, preprocesamiento, marco teórico de XGBoost, implementación y resultados. |
+| `2 - Documento de continuidad - Lopez Matias.pdf` | Documento de traspaso (32 págs). Incluye lo anterior más el alcance del trabajo, la guía de reproducción, el mapa del código, las decisiones de diseño, las limitaciones y los cabos sueltos. |
 | `Anexo A - Derivacion matematica de XGBoost.ipynb` | Desarrollo completo de las fórmulas: función de pérdida, aproximación de Taylor de segundo orden, valor de salida, Similarity Score, ganancia y poda. |
 | `Anexo A2 - XGBoost paso a paso (ejemplo numerico).ipynb` | Recorrido del algoritmo sobre un ejemplo resuelto a mano. |
 | `Anexo B - Pipeline completo (ejecutado).ipynb` | Notebook con todas las salidas guardadas: carga, preprocesamiento, selección de ventana, optimización bayesiana, evaluación e interpretabilidad. |

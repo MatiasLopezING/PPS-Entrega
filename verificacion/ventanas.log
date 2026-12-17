@@ -1,0 +1,28 @@
+
+========================================================================
+CONTROL — replica de la Tabla 9 (subconjunto comun = el que sobrevive a k=48)
+========================================================================
+  [subconjunto comun (ancla k=48)] filas=24,602  jornadas=1789  oct-mar=89.4%  abr-sep=10.6%
+   filas por mes: {1: np.int64(4530), 2: np.int64(3234), 3: np.int64(2194), 4: np.int64(672), 8: np.int64(296), 9: np.int64(1629), 10: np.int64(3106), 11: np.int64(4116), 12: np.int64(4825)}
+  k= 3  vars= 54  filas_cv= 19,094  RMSE CV=  79.95  (folds: [80.77, 77.66, 83.09, 78.28])  [32s]
+  k= 6  vars= 78  filas_cv= 19,094  RMSE CV=  79.22  (folds: [80.37, 77.23, 82.76, 76.54])  [43s]
+  k=12  vars=126  filas_cv= 19,094  RMSE CV=  79.23  (folds: [81.3, 77.15, 82.34, 76.15])  [76s]
+  k=24  vars=222  filas_cv= 19,094  RMSE CV=  79.61  (folds: [82.33, 77.73, 82.35, 76.04])  [133s]
+  k=48  vars=414  filas_cv= 19,094  RMSE CV=  79.26  (folds: [81.84, 77.22, 82.1, 75.87])  [233s]
+  --> ventana ganadora: k=6  (79.22 W/m²)
+
+========================================================================
+EXPERIMENTO A — subconjunto comun = el que sobrevive a k=12 (ninguna jornada perdida)
+========================================================================
+  [subconjunto comun (ancla k=12)] filas=113,494  jornadas=2557  oct-mar=59.9%  abr-sep=40.1%
+   filas por mes: {1: np.int64(12342), 2: np.int64(10362), 3: np.int64(10006), 4: np.int64(8232), 5: np.int64(7142), 6: np.int64(6187), 7: np.int64(6790), 8: np.int64(8013), 9: np.int64(9189), 10: np.int64(10918), 11: np.int64(11676), 12: np.int64(12637)}
+  k= 3  vars= 54  filas_cv= 90,546  RMSE CV=  99.63  (folds: [100.3, 101.13, 101.18, 95.92])  [46s]
+  k= 6  vars= 78  filas_cv= 90,546  RMSE CV=  99.17  (folds: [99.62, 100.85, 101.0, 95.21])  [61s]
+  k=12  vars=126  filas_cv= 90,546  RMSE CV=  98.86  (folds: [98.7, 100.83, 101.06, 94.85])  [95s]
+  --> ventana ganadora: k=12  (98.86 W/m²)
+
+=== RESUMEN ===
+informe Tabla 9 : {3: 79.95, 6: 79.22, 12: 79.23, 24: 79.61, 48: 79.26}
+replica ancla 48: {3: np.float64(79.95), 6: np.float64(79.22), 12: np.float64(79.23), 24: np.float64(79.61), 48: np.float64(79.26)}
+experimento A   : {3: np.float64(99.63), 6: np.float64(99.17), 12: np.float64(98.86)}
+total 855s

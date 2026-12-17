@@ -1,0 +1,8 @@
+--- dato CRUDO, 24 h ---
+Relative Humidity: min=17.14  max=100.0  >100: 0  ==100: 23774
+DNI > Clearsky DNI: 0 de 368,208 (0.00 %)
+
+--- conjunto DIURNO (SZA<80) ---
+Relative Humidity: min=17.14  max=100.0  >100: 0  ==100: 8
+DNI > Clearsky DNI: 0 de 156,963 (0.00 %)
+GHI > Clearsky GHI: 0 (0.00 %)

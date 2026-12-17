@@ -1,0 +1,72 @@
+Conjunto diurno: 156,963 registros
+
+==========================================================================
+1. FORMA DE LA DISTRIBUCION DE LA GHI DIURNA
+==========================================================================
+min=3  Q1=214.0  mediana=430.0  Q3=685.0  max=1133
+IQR=471.0   rango observado=1130   IQR/rango=0.417
+asimetria=0.372   curtosis(exceso)=-0.898   (normal: 0 y 0)
+
+Tukey inferior = Q1 - 1,5*IQR = 214.0 - 706.5 = -492.5
+Para que el limite inferior sea >= 0 hace falta IQR <= Q1/1,5 = 142.7 W/m2.
+El IQR real es 471 W/m2, 3.3 veces ese umbral.
+
+En una normal, Q1-1,5*IQR equivale a mu - 2,698*sigma:
+  mu=465.1  sigma=294.7  ->  mu-2,698*sigma = -329.9 W/m2 (tambien negativo)
+
+Decilos de la GHI diurna (la masa ocupa casi todo el rango fisico):
+0.05      48.0
+0.10     100.0
+0.25     214.0
+0.50     430.0
+0.75     685.0
+0.90     911.0
+0.95    1002.0
+
+==========================================================================
+2. TEST DE CIERRE DE COMPONENTES  (GHI vs DHI + DNI*cos(theta_z))
+==========================================================================
+registros evaluados (GHI>50 W/m2, SZA<80): 148,792
+cociente GHI/(DHI+DNI*cos z):  mediana=1.00000  p1=0.9949  p99=1.0059  min=0.9833  max=1.0200
+  |cociente-1| > 2%  ->  7 registros (0.005 %)
+  |cociente-1| > 5%  ->  0 registros (0.000 %)
+  |cociente-1| > 8%  ->  0 registros (0.000 %)
+  (tolerancia BSRN para SZA < 75 grados: 8 %)
+
+==========================================================================
+3. LIMITES FISICOS BSRN SOBRE LA GHI
+==========================================================================
+GHI por encima del limite "fisicamente posible": 0
+GHI por encima del limite "extremadamente raro": 0
+GHI por debajo de -4 W/m2 (limite inferior BSRN): 0
+rango del limite superior fisico a lo largo del conjunto: 343 a 2167 W/m2  <- el umbral NO es una constante
+
+==========================================================================
+4. INDICE DE CLARIDAD kt = GHI / Clearsky GHI
+==========================================================================
+kt: min=0.0146  Q1=0.6116  mediana=1.0000  Q3=1.0000  max=1.0000
+asimetria=-1.154  curtosis=-0.088
+Tukey sobre kt: [0.0291 , 1.5826]  -> el inferior cae dentro del dominio fisico
+kt > 1,0 : 0 (0.00 %)   kt > 1,1 : 0
+kt = 0   : 0
+
+==========================================================================
+5. Z-SCORE ROBUSTO: SOBRE LA GHI vs SOBRE kt
+==========================================================================
+GHI : marcados= 7,859  de los cuales AO (pico aislado)=3,236  IO= 4,623
+kt  : marcados= 8,099  de los cuales AO (pico aislado)=4,053  IO= 4,046
+
+==========================================================================
+6. CLOUD TYPE: EL DICCIONARIO ESTA EN LA CABECERA DEL CSV
+==========================================================================
+ codigo           etiqueta  registros      %  kt_mediana
+      0              Clear      84362 53.746       1.000
+      1     Probably Clear       6028  3.840       1.000
+      2                Fog       5126  3.266       0.706
+      3              Water      11675  7.438       0.464
+      4 Super-Cooled Water       6611  4.212       0.311
+      5              Mixed       1304  0.831       0.371
+      6         Opaque Ice       8443  5.379       0.211
+      7             Cirrus      23436 14.931       0.680
+      8        Overlapping       8394  5.348       0.613
+      9       Overshooting       1584  1.009       0.053

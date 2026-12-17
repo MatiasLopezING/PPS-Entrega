@@ -1,0 +1,100 @@
+
+================================================================================================
+MARCAS DEL PROFESOR
+================================================================================================
+
+[pág. 2 del PDF marcado] Tachado sobre "precisión"   nota: "exactitud"
+    [OK  pág.  2] presente: "Anticiparse a estas fluctuaciones con exactitud"
+    [OK  eliminado] retirado: "Anticiparse a estas fluctuaciones con precisión" (estaba en pág. 2 del original)
+
+[pág. 3 del PDF marcado] Resaltado del rango del SZA   nota: "ojo!!!"
+    [OK  pág.  3] presente: "Los valores superiores a 90° no constituyen una anomalía"
+    [OK  eliminado] retirado: "un valor superior podría interpretarse a primera vista como " (estaba en pág. 3 del original)
+
+[pág. 5 del PDF marcado] Caret de inserción   nota: "de datos"
+    [OK  pág.  5] presente: "el volumen del conjunto de datos a menos de la mitad"
+    [OK  eliminado] retirado: "Reduce el volumen del conjunto a menos de la mitad" (estaba en pág. 5 del original)
+
+[pág. 5 del PDF marcado] Tinta roja: coma sobre la "Y"   nota: "(sin nota)"
+    [OK  pág.  5] presente: "produce la nubosidad, y evita"
+    [OK  eliminado] retirado: "produce la nubosidad. Y evita" (estaba en pág. 5 del original)
+
+[pág. 7 del PDF marcado] Círculo rojo sobre −492,50 y los dos ceros de la GHI   nota: "(sin nota)"
+    [OK  pág.  7] presente: "Su límite inferior cae en −492,50 W/m², imposible"
+    [OK  pág.  7] presente: "Un umbral situado fuera del dominio de la variable no puede señalar nada"
+    [OK  pág.  7] presente: "Corresponde entonces juzgarla con criterios físicos. Se aplicaron tres"
+    [OK  pág.  7] presente: "no indican ausencia de anomalías sino que el criterio no llegó a evaluarla"
+
+[pág. 7 del PDF marcado] Resaltado de los outliers innovacionales   nota: "por qué sería un outlier?"
+    [OK  pág.  8] presente: "La denominación proviene de Fox y describe lo que el detector marca, no una an"
+    [OK  pág.  8] presente: "a la señal física que el modelo debe aprender a predecir, y por eso no se los "
+    [OK  eliminado] retirado: "En irradiancia solar representan cambios reales del estado d" (estaba en pág. 7 del original)
+
+[pág. 8 del PDF marcado] Punto rojo sobre "medición real" en la Figura 3   nota: "(sin nota)"
+    [OK  pág.  8] presente: "Todas las series provienen del modelo PSM del NSRDB; ninguna constituye una me"
+    [OK  pág.  7] presente: "la GHI coincide exactamente con la de cielo despejado"
+
+[pág. 11 del PDF marcado] Resaltado de "incorpora la nueva medición"   nota: "(sin nota)"
+    [OK  pág. 11] presente: "se incorpora el dato más reciente de la serie"
+    [OK  pág. 11] presente: "empleando siempre el valor disponible"
+    [OK  eliminado] retirado: "se incorpora la nueva medición" (estaba en pág. 11 del original)
+    [OK  eliminado] retirado: "empleando siempre el dato medido" (estaba en pág. 11 del original)
+
+[pág. 11 del PDF marcado] Resaltado del aislamiento diario y el descarte de bordes   nota: "(sin nota)"
+    [OK  pág. 12] presente: "son once filas por jornada"
+    [OK  pág. 12] presente: "el 17,9 % del conjunto diurno"
+
+[pág. 12 del PDF marcado] Resaltado de "con 78 variables de entrada"   nota: "un poco mucho"
+    [OK  pág. 13] presente: "Esas 78 entradas son 48 rezagos"
+    [OK  pág. 13] presente: "unas 1.320 muestras de entrenamiento por variable de entrada"
+    [OK  pág. 23] presente: "Diez variables alcanzan para igualar el desempeño del modelo completo dentro d"
+
+[pág. 16 del PDF marcado] Resaltado del subconjunto común   nota: "relacionado con lo anteriormente marcado"
+    [OK  pág. 17] presente: "el subconjunto común se reduce a 24.602 filas, el 15,7 % del conjunto diurno"
+    [OK  pág. 17] presente: "sin ninguno de mayo, junio ni julio"
+    [OK  pág. 18] presente: "tomando como ancla la ventana de 12 rezagos"
+
+[pág. 17 del PDF marcado] Resaltado de "6 rezagos requiere 78"   nota: "(sin nota)"
+    [OK  pág. 18] presente: "entre la ventana de 6 rezagos y la de 12 la diferencia es de apenas 0,01 W/m²"
+    [OK  pág. 18] presente: "sin pérdida apreciable de exactitud"
+    [OK  pág. 18] presente: "la de 12 rezagos pasa a ser la de menor error"
+    [OK  eliminado] retirado: "la ventana de 6 rezagos supera a la de 12" (estaba en pág. 17 del original)
+    [OK  eliminado] retirado: "sin pérdida apreciable de precisión" (estaba en pág. 17 del original)
+
+================================================================================================
+CORRECCIONES ADICIONALES (no marcadas)
+================================================================================================
+
+Epígrafe de la Tabla 3: total del conjunto de referencia
+    [OK  pág.  6] presente: "196.944"
+    [OK  eliminado] retirado: "196.940" (estaba en pág. 6 del original)
+
+Sección 7.1: el 102,28 es agregado, no promedio
+    [OK  pág. 20] presente: "un RMSE agregado de 102,28 W/m²"
+    [OK  pág. 20] presente: "es de 101,36 W/m²"
+    [OK  eliminado] retirado: "Considerando el promedio de los seis horizontes, el modelo a" (estaba en pág. 19 del original)
+
+Sección 3.4: control de consistencia física
+    [OK  pág.  9] presente: "Ninguno de los dos controles detectó violaciones"
+    [OK  eliminado] retirado: "La Humedad Relativa se acotó superiormente al 100 %" (estaba en pág. 9 del original)
+
+Sección 3.4: Cloud Type
+    [OK  pág.  9] presente: "mejora el RMSE sobre el conjunto de prueba en un 1,1 %, de 102,28 a 101,12 W/m"
+    [OK  eliminado] retirado: "no se logró establecer con la certeza necesaria a qué condic" (estaba en pág. 9 del original)
+
+Sección 3.3: por qué las radiométricas quedan intactas
+    [OK  pág.  9] presente: "sin instrumento no hay fallos de sensor que filtrar"
+
+================================================================================================
+FIGURA 3 — COMPROBACION BINARIA DE LA IMAGEN
+================================================================================================
+    [OK ] la imagen embebida coincide con figura3_corregida.png  (510d71bdb4ffcfe2c18f772b)
+    [OK ] difiere de la del informe original                     (62e70d83813801512f1be581)
+    rotulos de la version regenerada: "Irradiancia global horizontal (GHI)",
+      "Irradiancia difusa horizontal (DHI)", "Irradiancia directa normal (DNI)",
+      "GHI de cielo despejado (Clearsky GHI)", "DNI de cielo despejado (Clearsky DNI)"
+      -> la palabra "real" no aparece en ningun rotulo
+
+================================================================================================
+RESULTADO GLOBAL: todas las comprobaciones pasan
+Paginas: original 22  ->  corregido 24

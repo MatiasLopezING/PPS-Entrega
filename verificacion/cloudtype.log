@@ -1,0 +1,31 @@
+==========================================================================
+A. ORDINALIDAD DEL CODIGO vs EFECTO FISICO
+==========================================================================
+ Cloud Type           etiqueta  size  kt_mediana
+          0              Clear 84362       1.000
+          1     Probably Clear  6028       1.000
+          2                Fog  5126       0.706
+          3              Water 11675       0.464
+          4 Super-Cooled Water  6611       0.311
+          5              Mixed  1304       0.371
+          6         Opaque Ice  8443       0.211
+          7             Cirrus 23436       0.680
+          8        Overlapping  8394       0.613
+          9       Overshooting  1584       0.053
+
+signos de los saltos de kt al recorrer el codigo 0->9: ----+-+--
+cambios de signo: 5  -> el codigo NO es ordinal respecto de la atenuacion (Spearman codigo~kt = -0.693)
+
+==========================================================================
+B. APORTE AL DESEMPENO SOBRE EL CONJUNTO DE PRUEBA
+==========================================================================
+  78  — modelo del informe (sin Cloud Type)                    vars=  78  RMSE= 102.28  MAE= 62.75  R2=0.8845  RMSE_t+6=117.54  [44s]
+  84  — + Cloud Type como entero, 6 rezagos                    vars=  84  RMSE= 101.38  MAE= 61.93  R2=0.8865  RMSE_t+6=116.70  [46s]
+  88  — + Cloud Type one-hot (10 categorias), instante actual  vars=  88  RMSE= 101.12  MAE= 61.60  R2=0.8871  RMSE_t+6=116.23  [45s]
+  138 — + Cloud Type one-hot, 6 rezagos                        vars= 138  RMSE= 101.06  MAE= 61.56  R2=0.8872  RMSE_t+6=116.07  [67s]
+
+ vars    RMSE    MAE    R2  RMSE_t6  delta_%
+   78 102.279 62.752 0.884  117.541    0.000
+   84 101.382 61.934 0.886  116.700   -0.876
+   88 101.122 61.603 0.887  116.227   -1.131
+  138 101.058 61.558 0.887  116.073   -1.194
